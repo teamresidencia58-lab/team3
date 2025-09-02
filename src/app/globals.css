@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== base para evitar franjas ===== */
+html, body, :root { height: 100%; }
+body { margin: 0; background: #121314; color: #fff; }
+.balance { text-wrap: balance; }
+.pretty  { text-wrap: pretty; }
+
+/* ===== TEAM3 utils ===== */
+.grad-text-vert{
+  background-image: linear-gradient(to bottom, #22d3ee 0%, #10b981 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-repeat:no-repeat; background-position: top center;
+  background-size:100% 0%;
+  opacity:.01; transform: translateY(16px);
+  will-change: background-size, transform, opacity;
+}
+.bg-grid-56{
+  background-image:
+    linear-gradient(#fff1 1px,transparent 1px),
+    linear-gradient(90deg,#fff1 1px,transparent 1px);
+  background-size:56px 56px;
+  background-position: 0 28px, 0 28px; /* evita línea pegada arriba */
+}
+.bg-radials{
+  background:
+    radial-gradient(120vmax 80vmax at 10% 10%, #22d3ee12 0%, transparent 55%),
+    radial-gradient(120vmax 80vmax at 90% 20%, #10b98110 0%, transparent 60%);
+}
+.lh-88{ line-height:.88; }
+
+.grad-link{
+  background-image: linear-gradient(90deg,#22d3ee,#10b981);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.link-underline{ position: relative; }
+.link-underline::after{
+  content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px;
+  background: linear-gradient(90deg,#22d3ee,#10b981);
+  transform: scaleX(0); transform-origin:left; transition: transform .35s ease;
+}
+.link-underline:hover::after{ transform: scaleX(1); }
+
+/* Bounce del nav al click */
+@keyframes navDrop{ 0%{transform:translateY(0)}45%{transform:translateY(6px)}100%{transform:translateY(0)} }
+.nav-bounce{ animation: navDrop .45s cubic-bezier(.2,.8,.2,1); }
+
+/* Scroll cue */
+@keyframes scrollDot {
+  0% { transform: translateY(0); opacity: .9; }
+  70% { transform: translateY(14px); opacity: .9; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+.animate-scrollDot { animation: scrollDot 1.6s ease-in-out infinite; }
+
+/* ===== NineZoom styles (grid 3x3) ===== */
+.grid3x3{
+  width: clamp(320px, 92vw, 1800px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap, 24px);
+  transform: scale(var(--scale, 1));
+  transform-origin: center center;
+  will-change: transform;
+  transition: filter .2s linear;
+}
+.tile{
+  aspect-ratio: var(--ar, 16/9);
+  border-radius: var(--radius, 20px);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  background: #0b0c0d;
+  backface-visibility: hidden;
+  transition: opacity .25s linear;
+}
+.tile.is-center{ border-radius: calc(var(--radius, 20px) + 4px); }
+.tile > img{ width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+
+/* periferia aparece progresivamente */
+.tile:not(.is-center){ opacity: var(--side-o, 0); }
+
+/* adorno suave al centro */
+.tile.is-center::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+
+/* adorno de fondo */
+[data-nine-zoom]::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(120vmax 80vmax at 10% 10%, #22d3ee12 0%, transparent 55%),
+    radial-gradient(120vmax 80vmax at 90% 20%, #10b98110 0%, transparent 60%);
+}
+
+/* móvil: 4/3 y gaps pequeños */
+@media (max-width: 768px){
+  .grid3x3{ width: 94vw; }
+  .tile{ aspect-ratio: 4 / 3; }
+  .grid3x3{ --gap: 12px; --radius: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .grid3x3{ transform: none !important; }
+  .tile:not(.is-center){ opacity: 1 !important; }
+}
+.reveal{
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.reveal-up{ transform: translateY(16px); }
+.reveal-left{ transform: translateX(-22px); }
+.reveal-right{ transform: translateX(22px); }
+.reveal.is-visible{ opacity: 1; transform: none; }
+
+.stack-card::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  border-radius:inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+/* Borde degradado “premium” para las cards */
+
+
+/* Rejilla y radiales (si no las tienes ya) */
+.bg-grid-56{
+  background-image:
+    linear-gradient(#ffffff11 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff11 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.bg-radials{
+  background:
+    radial-gradient(120vmax 80vmax at 12% 12%, #22d3ee12 0%, transparent 55%),
+    radial-gradient(120vmax 80vmax at 88% 20%, #10b98110 0%, transparent 60%);
+}
+
+/* Borde degradado premium para las cards */
+.card-outline{
+  position: relative;
+  isolation: isolate;
+}
+.card-outline::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  padding:1px;
+  background: linear-gradient(135deg, rgba(34,211,238,.35), rgba(16,185,129,.35));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude; /* para navegadores no-webkit es equivalente */
+  pointer-events:none;
+}
+
+/* util de encabezados equilibrados */
+/* utils */
+.balance { text-wrap: balance; }
+
+.bg-grid-56{
+  background-image:
+    linear-gradient(#ffffff11 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff11 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.bg-radials{
+  background:
+    radial-gradient(120vmax 80vmax at 12% 12%, #22d3ee12 0%, transparent 55%),
+    radial-gradient(120vmax 80vmax at 88% 20%, #10b98110 0%, transparent 60%);
+}
+
+@layer utilities {
+  @keyframes marquee-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes marquee-right {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes sway {
+    0%   { rotate: var(--tilt); }
+    50%  { rotate: calc(var(--tilt) + 1.2deg); }
+    100% { rotate: var(--tilt); }
+  }
+
+  .animate-marquee-left  { animation: marquee-left  var(--speed, 28s) linear infinite; }
+  .animate-marquee-right { animation: marquee-right var(--speed, 28s) linear infinite; }
+  .animate-sway          { animation: sway 7s ease-in-out infinite; }
+
+  /* desvanecer bordes de la cinta (mejora visual) */
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+
