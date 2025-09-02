@@ -6,4 +6,10 @@ dist/
 .cache/
 .vercel/
 .vscode/
+.DS_Storenode_modules/
+.next/
+out/
+dist/
+.vercel/
+.cache/
 .DS_Store
